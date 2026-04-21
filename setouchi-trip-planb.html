@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>瀬戸内旅行 2026年夏（プランB）</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a2328;
+    --sea: #2a6478;
+    --sea-mid: #3d8fa8;
+    --sea-pale: #eaf4f8;
+    --sand: #c49a5a;
+    --white: #fafcfd;
+    --gray: #f2f5f7;
+    --border: #d8e6ec;
+    --text: #2e3d45;
+    --sub: #6a8a98;
+    --diff-only3: #e8f4eb;
+    --diff-only3-border: #6ab47a;
+    --diff-only2: #fef5e7;
+    --diff-only2-border: #e0a040;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.8; color: var(--text); background: var(--white); }
+
+  .header { background: #3d5a6a; color: white; padding: 32px 20px 24px; text-align: center; }
+  .header-title { font-family: 'Noto Serif JP', serif; font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+  .header-sub { font-size: 13px; opacity: 0.8; }
+  .planb-badge { display: inline-block; background: var(--sand); color: white; font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 20px; margin-top: 8px; }
+
+  .tab-bar { display: flex; background: var(--ink); position: sticky; top: 0; z-index: 100; }
+  .tab-btn { flex: 1; padding: 14px 8px; font-size: 14px; font-weight: 700; font-family: 'Noto Sans JP', sans-serif; color: rgba(255,255,255,0.5); background: none; border: none; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s; line-height: 1.4; }
+  .tab-btn.active { color: white; border-bottom-color: var(--sand); }
+  .tab-btn span { display: block; font-size: 11px; font-weight: 400; opacity: 0.7; margin-top: 2px; }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .diff-banner { margin: 16px; border-radius: 10px; padding: 14px 16px; font-size: 13px; line-height: 1.7; }
+  .diff-banner.plan3 { background: var(--diff-only3); border-left: 4px solid var(--diff-only3-border); }
+  .diff-banner.plan2 { background: var(--diff-only2); border-left: 4px solid var(--diff-only2-border); }
+  .diff-banner strong { display: block; font-size: 14px; margin-bottom: 6px; }
+
+  .planb-note { margin: 16px; background: #fff8f0; border: 1px solid #f0c080; border-radius: 10px; padding: 14px 16px; font-size: 13px; line-height: 1.8; }
+  .planb-note strong { color: #9a5010; display: block; margin-bottom: 6px; font-size: 14px; }
+
+  .section { margin: 16px; background: white; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  .section-header { background: var(--sea); color: white; padding: 12px 18px; font-size: 15px; font-weight: 700; }
+  .section-header.green { background: #2e7d52; }
+  .section-header.amber { background: #b06820; }
+  .section-header.dark { background: var(--ink); }
+  .section-header.red { background: #b03030; }
+  .section-body { padding: 18px; }
+
+  .flight-row { display: flex; gap: 12px; align-items: flex-start; padding: 14px; background: var(--sea-pale); border-radius: 10px; margin-bottom: 10px; }
+  .flight-row:last-of-type { margin-bottom: 0; }
+  .flight-icon { font-size: 24px; flex-shrink: 0; padding-top: 2px; }
+  .flight-label { font-size: 12px; color: var(--sea); font-weight: 700; margin-bottom: 2px; }
+  .flight-main { font-size: 17px; font-weight: 700; margin-bottom: 2px; }
+  .flight-sub { font-size: 13px; color: var(--sub); }
+  .flight-price { margin-left: auto; font-size: 12px; color: var(--sub); text-align: right; flex-shrink: 0; }
+
+  .note-box { margin-top: 14px; background: var(--gray); border-radius: 8px; padding: 13px 15px; font-size: 13px; line-height: 1.9; }
+  .note-box strong { color: var(--sea); display: block; margin-bottom: 4px; }
+
+  .day-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+  .day-card:last-child { margin-bottom: 0; }
+  .day-title { background: var(--sea-pale); padding: 11px 16px; font-size: 15px; font-weight: 700; color: var(--sea); display: flex; align-items: center; gap: 10px; }
+  .day-card.only-3 .day-title { background: var(--diff-only3); color: #2a6a38; }
+  .day-card.only-3 { border-color: var(--diff-only3-border); }
+  .day-card.diff-2 .day-title { background: var(--diff-only2); color: #8a5010; }
+  .day-card.diff-2 { border-color: var(--diff-only2-border); }
+
+  .day-badge { background: var(--sea); color: white; font-size: 11px; padding: 2px 9px; border-radius: 20px; font-weight: 700; flex-shrink: 0; }
+  .only-3 .day-badge { background: var(--diff-only3-border); }
+  .diff-2 .day-badge { background: var(--diff-only2-border); }
+
+  .diff-tag { font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 700; margin-left: auto; }
+  .diff-tag.only-3 { background: var(--diff-only3-border); color: white; }
+  .diff-tag.diff-2 { background: var(--diff-only2-border); color: white; }
+
+  .schedule-list { list-style: none; padding: 10px 16px; }
+  .schedule-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0f4f6; align-items: flex-start; }
+  .schedule-item:last-child { border-bottom: none; }
+  .s-time { font-size: 13px; color: var(--sea); font-weight: 700; min-width: 52px; flex-shrink: 0; padding-top: 2px; }
+  .s-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .s-desc { font-size: 13px; color: var(--sub); line-height: 1.7; }
+
+  .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; margin: 3px 3px 0 0; font-weight: 500; }
+  .badge-blue { background: var(--sea-pale); color: var(--sea); }
+  .badge-red { background: #fdecea; color: #b03030; }
+  .badge-green { background: #e8f5e9; color: #2e7d32; }
+
+  .link-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
+  .link-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 5px 11px; border-radius: 6px; text-decoration: none; font-weight: 500; }
+  .link-btn-official { background: var(--sea-pale); color: var(--sea); border: 1px solid var(--border); }
+  .link-btn-map { background: #fff8e8; color: #9a6010; border: 1px solid #e8d090; }
+
+  .hotel-card { border: 1px solid var(--border); border-radius: 10px; padding: 15px; margin-bottom: 12px; }
+  .hotel-card:last-child { margin-bottom: 0; }
+  .hotel-name { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .hotel-night { font-size: 12px; color: var(--sub); margin-bottom: 4px; }
+  .hotel-detail { font-size: 13px; color: var(--sub); line-height: 1.8; }
+  .hotel-price { font-size: 14px; font-weight: 700; color: var(--sea); margin-top: 10px; }
+
+  .ferry-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .ferry-table th { background: var(--sea-pale); padding: 9px 12px; text-align: left; color: var(--sea); font-weight: 700; border-bottom: 2px solid var(--border); }
+  .ferry-table td { padding: 9px 12px; border-bottom: 1px solid var(--gray); }
+  .ferry-table tr:last-child td { border-bottom: none; }
+
+  .cost-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .cost-table tr { border-bottom: 1px solid var(--gray); }
+  .cost-table td { padding: 11px 14px; }
+  .cost-table td:last-child { text-align: right; font-weight: 700; color: var(--sea); }
+  .cost-table tr:last-child { border-bottom: none; background: var(--sea-pale); font-weight: 700; font-size: 15px; }
+
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .compare-table th { padding: 10px 12px; text-align: center; font-weight: 700; border-bottom: 2px solid var(--border); }
+  .compare-table th:first-child { text-align: left; background: var(--gray); }
+  .compare-table th.plan3 { background: var(--diff-only3); color: #2a6a38; }
+  .compare-table th.plan2 { background: var(--diff-only2); color: #8a5010; }
+  .compare-table td { padding: 10px 12px; border-bottom: 1px solid var(--gray); text-align: center; vertical-align: top; }
+  .compare-table td:first-child { text-align: left; background: var(--gray); font-weight: 700; font-size: 12px; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table .highlight { font-weight: 700; color: var(--sea); }
+
+  .todo-list { list-style: none; }
+  .todo-item { display: flex; gap: 12px; align-items: flex-start; padding: 13px 0; border-bottom: 1px solid var(--gray); font-size: 14px; }
+  .todo-item:last-child { border-bottom: none; }
+  .todo-box { width: 20px; height: 20px; border: 2px solid #aaa; border-radius: 4px; flex-shrink: 0; margin-top: 2px; }
+  .todo-item.urgent .todo-box { border-color: #b03030; }
+  .todo-label { font-weight: 700; display: block; margin-bottom: 2px; }
+  .todo-item.urgent .todo-label { color: #b03030; }
+  .todo-note { font-size: 12px; color: var(--sub); line-height: 1.6; }
+
+  .warn-text { font-size: 13px; color: #b03030; margin-top: 10px; }
+  footer { text-align: center; padding: 28px 16px; font-size: 12px; color: var(--sub); border-top: 1px solid var(--border); margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <p class="header-title">🚢 瀬戸内家族旅行</p>
+  <p class="header-sub">2026年夏　3名（大人）</p>
+  <span class="planb-badge">プランB・ベネッセなし</span>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('compare')">
+    2プラン比較
+    <span>どちらにする？</span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('plan3')">
+    3泊4日
+    <span>高松2泊・直島1泊</span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('plan2')">
+    2泊3日
+    <span>高松1泊・直島1泊</span>
+  </button>
+</div>
+
+<!-- ===== 比較タブ ===== -->
+<div class="tab-content active" id="tab-compare">
+
+  <div class="planb-note">
+    <strong>📋 プランBについて</strong>
+    ベネッセハウスに宿泊しないプランです。直島は<strong>ゲストハウス泊または日帰り</strong>になります。
+    費用は約¥10〜12万安くなりますが、23時までの美術館鑑賞・専用シャトルバスなどの宿泊者特典はありません。
+  </div>
+
+  <div class="section">
+    <div class="section-header">📋 2プランの比較</div>
+    <div class="section-body" style="padding:12px;">
+      <table class="compare-table">
+        <tr>
+          <th></th>
+          <th class="plan3">3泊4日</th>
+          <th class="plan2">2泊3日</th>
+        </tr>
+        <tr>
+          <td>費用（3名合計）</td>
+          <td class="highlight">約¥21〜23万</td>
+          <td class="highlight">約¥19〜21万</td>
+        </tr>
+        <tr>
+          <td>1日目</td>
+          <td>高松→直島（日帰り観光）→高松泊</td>
+          <td>高松→直島（日帰り観光）→高松泊</td>
+        </tr>
+        <tr>
+          <td>2日目</td>
+          <td>豊島美術館→高松泊</td>
+          <td style="background:#fef5e7;color:#8a5010;font-weight:700;">高松観光→帰宅</td>
+        </tr>
+        <tr>
+          <td>3日目</td>
+          <td style="background:#e8f4eb;color:#2a6a38;font-weight:700;">高松観光→帰宅</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>直島の宿</td>
+          <td colspan="2" style="text-align:center;">ゲストハウスまたは日帰り</td>
+        </tr>
+        <tr>
+          <td>おきる</td>
+          <td>2日目夜</td>
+          <td>1日目夜</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header amber">💰 費用の差（プランBのみ）</div>
+    <div class="section-body" style="padding:12px;">
+      <table class="compare-table">
+        <tr>
+          <th></th>
+          <th class="plan3">3泊4日</th>
+          <th class="plan2">2泊3日</th>
+        </tr>
+        <tr>
+          <td>フライト往復</td>
+          <td>¥77,940</td>
+          <td>¥77,940</td>
+        </tr>
+        <tr>
+          <td>高松ホテル</td>
+          <td>¥62,000〜84,000<br><small>2泊分</small></td>
+          <td>¥31,000〜42,000<br><small>1泊分</small></td>
+        </tr>
+        <tr>
+          <td>直島の宿</td>
+          <td>¥15,000〜25,000<br><small>ゲストハウス等1泊</small></td>
+          <td>¥15,000〜25,000<br><small>ゲストハウス等1泊</small></td>
+        </tr>
+        <tr>
+          <td>フェリー・入場料等</td>
+          <td>約¥60,000</td>
+          <td>約¥60,000</td>
+        </tr>
+        <tr>
+          <td>合計（概算）</td>
+          <td class="highlight">約¥21〜23万</td>
+          <td class="highlight">約¥19〜21万</td>
+        </tr>
+      </table>
+      <p style="font-size:12px;color:var(--sub);margin-top:10px;">プランA（ベネッセあり）より約¥10〜12万安い</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header dark">✈️ フライト（共通）</div>
+    <div class="section-body">
+      <div class="flight-row">
+        <div class="flight-icon">🛫</div>
+        <div>
+          <p class="flight-label">行き</p>
+          <p class="flight-main">羽田 09:30 → 高松 10:45</p>
+          <p class="flight-sub">JAL477 · 直行便 · 普通席</p>
+        </div>
+        <div class="flight-price">¥12,990/人</div>
+      </div>
+      <div class="flight-row">
+        <div class="flight-icon">🛬</div>
+        <div>
+          <p class="flight-label">帰り</p>
+          <p class="flight-main">高松 17:15 → 羽田 18:45</p>
+          <p class="flight-sub">JAL484 · 直行便 · 普通席</p>
+        </div>
+        <div class="flight-price">¥12,990/人</div>
+      </div>
+      <div class="note-box">
+        <strong>🚉 羽田への集合について</strong>
+        八王子みなみ野 → 羽田：約1時間40分 → <strong>7:30頃出発</strong><br>
+        武蔵新城 → 羽田：約50分 → <strong>8:30頃出発</strong><br>
+        集合：羽田空港 <strong>第1ターミナル（JAL）</strong><br>
+        帰宅目安：みなみ野 20:30頃 · 武蔵新城 20:00頃
+      </div>
+      <p class="warn-text">⚠️ 往復セイバー・予約変更不可。3名合計 ¥77,940</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== 3泊4日タブ ===== -->
+<div class="tab-content" id="tab-plan3">
+
+  <div class="diff-banner plan3">
+    <strong>🟢 3泊4日プラン（ベネッセなし）</strong>
+    1日目に直島を観光して高松に戻り、2日目に豊島へ。高松に計2泊。<br>
+    2泊3日との違い：<strong>2日目に豊島 / 3日目に高松観光</strong>
+  </div>
+
+  <div class="section">
+    <div class="section-header">🗓️ 旅程</div>
+    <div class="section-body">
+
+      <div class="day-card">
+        <div class="day-title">
+          <span class="day-badge">1日目</span>
+          羽田 → 高松 → 直島（日帰り）→ 高松
+        </div>
+        <ul class="schedule-list">
+          <li class="schedule-item">
+            <span class="s-time">09:30</span>
+            <div><p class="s-title">🛫 羽田出発 JAL477</p></div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">10:45</span>
+            <div>
+              <p class="s-title">高松空港着 → 高松港へ</p>
+              <p class="s-desc">リムジンバスで約30分</p>
+            </div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">午後</span>
+            <div>
+              <p class="s-title">⛴ 高松港 → 直島（宮浦港）</p>
+              <p class="s-desc">四国汽船フェリー · ¥680/人 · 約50分</p>
+            </div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">午後〜</span>
+            <div>
+              <p class="s-title">🎨 直島アート（地中美術館・家プロジェクトなど）</p>
+              <p class="s-desc">
+                <span class="badge badge-red">要事前予約</span>
+                <div class="link-row">
+                  <a class="link-btn link-btn-official" href="https://benesse-artsite.jp/art/chichu.html" target="_blank">🌐 地中美術館</a>
+                  <a class="link-btn link-btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJ4WHu5yvuUzURCXiEZmVSozw" target="_blank">📍 マップ</a>
+                </div>
+              </p>
+            </div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">夕方</span>
+            <div>
+              <p class="s-title">⛴ 直島 → 高松港</p>
+              <p class="s-desc">¥680/人 · 約60分</p>
+            </div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">夜</span>
+            <div>
+              <p class="s-title">🍽 おきる（夕食）</p>
+              <p class="s-desc"><span class="badge badge-red">夜のみ</span><span class="badge badge-red">2名以上</span><span class="badge badge-red">要予約</span></p>
+            </div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">夜</span>
+            <div><p class="s-title">🏨 高松ホテル チェックイン</p></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="day-card only-3">
+        <div class="day-title">
+          <span class="day-badge">2日目</span>
+          豊島 → 高松
+          <span class="diff-tag only-3">3泊4日のみ</span>
+        </div>
+        <ul class="schedule-list">
+          <li class="schedule-item">
+            <span class="s-time">9:07</span>
+            <div>
+              <p class="s-title">⛴ 高松港 → 豊島（家浦港）</p>
+              <p class="s-desc">豊島フェリー · ¥1,220/人 · 約35分</p>
+            </div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">10:00〜</span>
+            <div>
+              <p class="s-title">🎨 豊島美術館</p>
+              <p class="s-desc">
+                天井の穴から光・風が入り、床から水が湧く不思議な空間。靴を脱いで体験。
+                <br><span class="badge badge-blue">¥1,540/人</span>
+                <span class="badge badge-red">日時指定・要事前予約</span>
+                <div class="link-row">
+                  <a class="link-btn link-btn-official" href="https://benesse-artsite.jp/art/teshima-artmuseum.html" target="_blank">🌐 公式サイト</a>
+                  <a class="link-btn link-btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJ3QaO37P0UzURVNzwCk7YH_Q" target="_blank">📍 マップ</a>
+                </div>
+              </p>
+            </div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">午後</span>
+            <div><p class="s-title">🌊 豊島散策</p></div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">15:10頃</span>
+            <div><p class="s-title">⛴ 豊島 → 高松港（16:00頃）</p></div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">夜</span>
+            <div><p class="s-title">🍽 高松で夕食</p></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="day-card only-3">
+        <div class="day-title">
+          <span class="day-badge">3日目</span>
+          高松 → 羽田
+          <span class="diff-tag only-3">3泊4日のみ</span>
+        </div>
+        <ul class="schedule-list">
+          <li class="schedule-item">
+            <span class="s-time">午前〜</span>
+            <div>
+              <p class="s-title">高松観光（時間があれば）</p>
+              <p class="s-desc">高松城・香川ミュージアム・栗林公園・四国村など</p>
+            </div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">昼〜</span>
+            <div><p class="s-title">🍜 讃岐うどん・お土産</p></div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">15:30頃</span>
+            <div><p class="s-title">高松空港へ移動（バス約30分）</p></div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">17:15</span>
+            <div><p class="s-title">🛬 高松発 JAL484 → 羽田着 18:45</p></div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header green">🏨 宿泊（3泊4日）</div>
+    <div class="section-body">
+      <div class="hotel-card">
+        <p class="hotel-night">1日目・2日目　高松 2泊</p>
+        <p class="hotel-name">高松のホテル</p>
+        <p class="hotel-detail">
+          候補① JRクレメントイン高松（推奨）<br>
+          　大浴場・全室バストイレ付き・高松港まで徒歩3分<br><br>
+          候補② ホテル川六エルステージ高松<br>
+          　大浴場・露天風呂・サウナあり
+        </p>
+        <p class="hotel-price">3名1泊あたり 約¥31,000〜42,000</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header amber">💰 費用（3泊4日・3名合計）</div>
+    <div class="section-body" style="padding:12px;">
+      <table class="cost-table">
+        <tr><td>フライト往復</td><td>¥77,940</td></tr>
+        <tr><td>高松ホテル 2泊</td><td>¥62,000〜84,000</td></tr>
+        <tr><td>フェリー代</td><td>約¥10,000</td></tr>
+        <tr><td>美術館入場料</td><td>約¥20,000</td></tr>
+        <tr><td>食費・交通・お土産</td><td>約¥30,000</td></tr>
+        <tr><td>合計（概算）</td><td>約¥20〜22万</td></tr>
+      </table>
+      <p style="font-size:12px;color:var(--sub);margin-top:10px;">プランA（ベネッセあり）より約¥12万安い</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header red">✅ 予約リスト（3泊4日）</div>
+    <div class="section-body">
+      <ul class="todo-list">
+        <li class="todo-item urgent">
+          <div class="todo-box"></div>
+          <div>
+            <span class="todo-label">🎨 豊島美術館チケット（2日目分）</span>
+            <span class="todo-note">benesse-artsite.jp/general-information.html</span>
+          </div>
+        </li>
+        <li class="todo-item urgent">
+          <div class="todo-box"></div>
+          <div>
+            <span class="todo-label">🎨 地中美術館チケット（1日目分）</span>
+            <span class="todo-note">benesse-artsite.jp/general-information.html</span>
+          </div>
+        </li>
+        <li class="todo-item urgent">
+          <div class="todo-box"></div>
+          <div>
+            <span class="todo-label">🎨 家プロジェクト「南寺」「きんざ」（1日目分）</span>
+            <span class="todo-note">benesse-artsite.jp/general-information.html</span>
+          </div>
+        </li>
+        <li class="todo-item">
+          <div class="todo-box"></div>
+          <div>
+            <span class="todo-label">✈️ JAL JAL477・JAL484（3名分）</span>
+            <span class="todo-note">jal.co.jp</span>
+          </div>
+        </li>
+        <li class="todo-item">
+          <div class="todo-box"></div>
+          <div>
+            <span class="todo-label">🏨 高松ホテル 2泊</span>
+            <span class="todo-note">JRクレメントイン または ホテル川六エルステージ高松</span>
+          </div>
+        </li>
+        <li class="todo-item">
+          <div class="todo-box"></div>
+          <div>
+            <span class="todo-label">🍽 おきる（1日目夜）</span>
+            <span class="todo-note">夜のみ・2名以上・要予約</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== 2泊3日タブ ===== -->
+<div class="tab-content" id="tab-plan2">
+
+  <div class="diff-banner plan2">
+    <strong>🟡 2泊3日プラン（ベネッセなし）</strong>
+    1日目に直島と豊島を両方こなして高松泊。最もコンパクトだが移動が多め。<br>
+    3泊4日との違い：<strong>1日目に直島→豊島まで / 2日目が最終日</strong>
+  </div>
+
+  <div class="section">
+    <div class="section-header">🗓️ 旅程</div>
+    <div class="section-body">
+
+      <div class="day-card diff-2">
+        <div class="day-title">
+          <span class="day-badge">1日目</span>
+          羽田 → 直島 → 豊島 → 高松
+          <span class="diff-tag diff-2">2泊3日のみ</span>
+        </div>
+        <ul class="schedule-list">
+          <li class="schedule-item">
+            <span class="s-time">09:30</span>
+            <div><p class="s-title">🛫 羽田出発 JAL477</p></div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">10:45</span>
+            <div>
+              <p class="s-title">高松空港着 → 高松港へ</p>
+              <p class="s-desc">リムジンバスで約30分</p>
+            </div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">午後</span>
+            <div>
+              <p class="s-title">⛴ 高松港 → 直島（宮浦港）</p>
+              <p class="s-desc">¥680/人 · 約50分</p>
+            </div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">午後〜</span>
+            <div>
+              <p class="s-title">🎨 直島アート</p>
+              <p class="s-desc"><span class="badge badge-red">要事前予約</span></p>
+            </div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">夕方</span>
+            <div>
+              <p class="s-title">⛴ 直島（宮浦）→ 豊島（家浦）</p>
+              <p class="s-desc">四国汽船 · ¥820/人 · 約30分 ※時刻要確認</p>
+            </div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">夜</span>
+            <div>
+              <p class="s-title">🏨 豊島泊（ゲストハウスなど）</p>
+              <p class="s-desc"><span class="badge badge-red">要事前予約</span></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="day-card diff-2">
+        <div class="day-title">
+          <span class="day-badge">2日目</span>
+          豊島 → 高松
+          <span class="diff-tag diff-2">2泊3日のみ</span>
+        </div>
+        <ul class="schedule-list">
+          <li class="schedule-item">
+            <span class="s-time">10:00〜</span>
+            <div>
+              <p class="s-title">🎨 豊島美術館</p>
+              <p class="s-desc">
+                <span class="badge badge-blue">¥1,540/人</span>
+                <span class="badge badge-red">日時指定・要事前予約</span>
+                <div class="link-row">
+                  <a class="link-btn link-btn-official" href="https://benesse-artsite.jp/art/teshima-artmuseum.html" target="_blank">🌐 公式サイト</a>
+                  <a class="link-btn link-btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJ3QaO37P0UzURVNzwCk7YH_Q" target="_blank">📍 マップ</a>
+                </div>
+              </p>
+            </div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">15:10頃</span>
+            <div><p class="s-title">⛴ 豊島 → 高松港（16:00頃）</p></div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">夜</span>
+            <div>
+              <p class="s-title">🍽 おきる（夕食）</p>
+              <p class="s-desc"><span class="badge badge-red">夜のみ</span><span class="badge badge-red">2名以上</span><span class="badge badge-red">要予約</span></p>
+            </div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">夜</span>
+            <div><p class="s-title">🏨 高松ホテル チェックイン</p></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="day-card diff-2">
+        <div class="day-title">
+          <span class="day-badge">3日目</span>
+          高松 → 羽田
+          <span class="diff-tag diff-2">2泊3日のみ</span>
+        </div>
+        <ul class="schedule-list">
+          <li class="schedule-item">
+            <span class="s-time">午前〜</span>
+            <div>
+              <p class="s-title">高松観光（時間があれば）</p>
+              <p class="s-desc">高松城・香川ミュージアム・栗林公園・四国村など</p>
+            </div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">昼〜</span>
+            <div><p class="s-title">🍜 讃岐うどん・お土産</p></div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">15:30頃</span>
+            <div><p class="s-title">高松空港へ移動（バス約30分）</p></div>
+          </li>
+          <li class="schedule-item">
+            <span class="s-time">17:15</span>
+            <div><p class="s-title">🛬 高松発 JAL484 → 羽田着 18:45</p></div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header amber">💰 費用（2泊3日・3名合計）</div>
+    <div class="section-body" style="padding:12px;">
+      <table class="cost-table">
+        <tr><td>フライト往復</td><td>¥77,940</td></tr>
+        <tr><td>高松ホテル 1泊</td><td>¥31,000〜42,000</td></tr>
+        <tr><td>豊島ゲストハウス等 1泊</td><td>約¥15,000〜25,000</td></tr>
+        <tr><td>フェリー代</td><td>約¥12,000</td></tr>
+        <tr><td>美術館入場料</td><td>約¥20,000</td></tr>
+        <tr><td>食費・交通・お土産</td><td>約¥30,000</td></tr>
+        <tr><td>合計（概算）</td><td>約¥19〜21万</td></tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- フェリー情報（共通） -->
+<div class="section">
+  <div class="section-header dark">⛴ フェリー情報（共通）</div>
+  <div class="section-body" style="padding:12px;">
+    <table class="ferry-table">
+      <tr><th>区間</th><th>料金</th><th>所要</th></tr>
+      <tr><td>高松港 → 直島（宮浦港）</td><td>¥680/人</td><td>約50分</td></tr>
+      <tr><td>直島（宮浦）→ 豊島（家浦）</td><td>¥820/人</td><td>約30分</td></tr>
+      <tr><td>豊島（家浦）→ 高松港</td><td>¥1,220/人</td><td>約35分</td></tr>
+      <tr><td>直島（宮浦）→ 高松港</td><td>¥680/人</td><td>約60分</td></tr>
+    </table>
+    <p class="warn-text">⚠️ フェリーは現金のみの場合あり。小銭を用意しておくと安心。</p>
+  </div>
+</div>
+
+<footer>瀬戸内旅行 2026年夏 · 3名 · プランB（ベネッセなし）</footer>
+
+<script>
+function switchTab(id) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
